@@ -7,7 +7,7 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 export const createApp = () => {
   const app = express();
 
-  const corsSource = process.env.CORS_ORIGIN || process.env.FRONTEND_URL || '';
+  const corsSource = process.env.CORS_ORIGIN || process.env.FRONTEND_URL || 'http://localhost:5173';
   const allowedOrigins = corsSource
     .split(',')
     .map((o) => o.trim())
@@ -15,8 +15,10 @@ export const createApp = () => {
 
   app.use(
     cors({
-      origin: allowedOrigins.length ? allowedOrigins : '*',
+      origin: allowedOrigins,
       credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
     })
   );
   app.use(express.json());
